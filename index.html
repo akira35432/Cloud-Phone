@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>CLOUD PHONE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--muted:#aab5ca;--line:#29344d;--accent:#8b9cff;--good:#5bd6a2}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2850 0,var(--bg) 45%);color:#f5f7ff;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    main{max-width:900px;margin:auto;padding:32px 18px 56px}.top{display:flex;align-items:center;gap:14px;margin-bottom:28px}.logo{width:48px;height:48px;border-radius:15px;background:#28365f;display:grid;place-items:center;font-size:25px}
+    h1{font-size:clamp(25px,5vw,36px);margin:0;letter-spacing:.04em}.sub{color:var(--muted);margin:4px 0 0}
+    .card{background:rgba(21,29,49,.92);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 12px 40px #0003}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tag{border:1px solid #6d7892;border-radius:99px;padding:6px 11px;color:#dce3f7;font-size:13px}
+    .phone{width:min(230px,70%);aspect-ratio:9/16;border:7px solid #59647d;border-radius:30px;background:linear-gradient(160deg,#202e50,#10182b);margin:24px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+    .phone .emoji{font-size:50px}.phone strong{margin-top:12px}.phone small{color:var(--muted);margin-top:6px}
+    button{border:0;border-radius:12px;background:var(--accent);color:#10162b;font-weight:700;padding:12px 17px;font-size:15px;cursor:pointer}
+    button:disabled{opacity:.55;cursor:not-allowed}.muted{color:var(--muted);line-height:1.55}.notice{border-left:3px solid #e6b85c;padding:10px 14px;background:#3a301d55;border-radius:8px;color:#f5dfad;line-height:1.5}
+    code{color:#d4dcff;background:#26314a;padding:2px 6px;border-radius:6px}.steps{padding-left:22px;color:var(--muted);line-height:1.8}
+    footer{color:#8793aa;font-size:13px;text-align:center;margin-top:30px}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="logo">📱</div><div><h1>CLOUD PHONE</h1><p class="sub">Ton espace Android distant — projet personnel</p></div></header>
+  <section class="card">
+    <div class="row"><h2 style="margin:0">Mon téléphone virtuel</h2><span class="tag">Prototype d'interface</span></div>
+    <div class="phone"><span class="emoji">📱</span><strong>Android virtuel</strong><small>Serveur non connecté</small></div>
+    <div class="row"><span class="muted">État de l'instance</span><span class="tag" id="status">Non configurée</span></div>
+    <p class="muted" id="message" aria-live="polite">L'interface est prête. Il faut encore trouver et configurer une machine distante compatible.</p>
+    <button id="connect" disabled title="Disponible après configuration d'un serveur">Se connecter</button>
+  </section>
+  <section class="card">
+    <h2>Objectif du projet</h2>
+    <p class="muted">Préparer une seule instance Android distante, accessible depuis ton téléphone, pour tester la compatibilité avec Roblox et une utilisation AFK.</p>
+    <div class="notice"><strong>Important :</strong> cette page est seulement l'interface de départ. Elle ne lance pas Android ou Roblox. Il faudra un serveur distant qui reste allumé ; aucune solution gratuite 24 h/24 sans carte bancaire n'est garantie.</div>
+  </section>
+  <section class="card">
+    <h2>Étapes à réaliser</h2>
+    <ol class="steps">
+      <li>Choisir une machine distante gratuite et vérifier ses limites.</li>
+      <li>Vérifier si elle peut exécuter un environnement Android.</li>
+      <li>Ajouter une connexion sécurisée à l'interface.</li>
+      <li>Tester Roblox et la stabilité avant tout usage prolongé.</li>
+    </ol>
+  </section>
+  <footer>CLOUD PHONE · prototype v0.1 · aucun serveur ni compte Roblox connecté</footer>
+</main>
+<script>
+  document.getElementById('connect').addEventListener('click',()=>{
+    document.getElementById('message').textContent='Aucun serveur distant n’est encore configuré.';
+  });
+</script>
+</body>
+</html>
